@@ -102,4 +102,28 @@ Explore the UI/UX conceptual design (POC) here:
 _Developed for Hackathon_
 
 <!--TRACKER_START-->
+### Project snapshot
+
+**Total commits:** 32
+
+**Contributors:** Swayam Patel (15) · Jalisa Malik (13) · Trupal (4)
+
+**Languages:** TypeScript 92.8% · PLpgSQL 6.1% · CSS 1.0% · JavaScript 0.1%
+
+### Latest commits
+
+| Commit | Message | Author | Date |
+|---|---|---|---|
+| [`9b944c6`](https://github.com/jalisa2106/asset-flow/commit/9b944c6ae12e2e3ee9c3313b06f3e039138a39d9) | ci: add README tracker | Jalisa Malik | 2026-12-27 |
+| [`ec5573b`](https://github.com/jalisa2106/asset-flow/commit/ec5573b560a37f2bd8537881bcbd968d29b35725) | feat and fix: the backend is now in sync with the frontend completely, f | Swayam Patel | 2026-07-12 |
+| [`a8e7faa`](https://github.com/jalisa2106/asset-flow/commit/a8e7faa9634c76beb48f1a747219e83bc4d24105) | [200~The build is stable, authentication is functioning as expected, an | Swayam Patel | 2026-07-12 |
+| [`daf2603`](https://github.com/jalisa2106/asset-flow/commit/daf2603914cce38ad7c61f1a3cf645ba63a9cc27) | feat and fix: the authentication now works | Swayam Patel | 2026-07-12 |
+| [`f82e924`](https://github.com/jalisa2106/asset-flow/commit/f82e924b98f031229c73e56782841026082e8736) | feat: implemented odd tasks for the module integrations | Jalisa Malik | 2026-07-12 |
+| [`914287d`](https://github.com/jalisa2106/asset-flow/commit/914287d2df219264619f76df68eb25e899555e08) | feature : implemented backend on even pages | Trupal | 2026-07-12 |
+| [`f5dd0d4`](https://github.com/jalisa2106/asset-flow/commit/f5dd0d42e68a6f5019dacd1e5669fcaa8bcba8c1) | feat: implemented auth | Swayam Patel | 2026-07-12 |
+| [`80c7d17`](https://github.com/jalisa2106/asset-flow/commit/80c7d174d688b8357ed7bd021dc2363299414f63) | error fixes | Jalisa Malik | 2026-07-12 |
+| [`58b336d`](https://github.com/jalisa2106/asset-flow/commit/58b336d806cb152790e3b6728ad1d8f87dcf0c83) | feat: implemented auth logicogics, made the integration skills file | Swayam Patel | 2026-07-12 |
+| [`26327d1`](https://github.com/jalisa2106/asset-flow/commit/26327d18bd16798d37dadeb3328e083f2d2081e7) | fix: fixed readability of booked slots overlay in case of conflicts | Swayam Patel | 2026-07-12 |
+
+<sub>Tracker last ran: 27 Dec 2026, 04:29 PM IST</sub>
 <!--TRACKER_END-->
