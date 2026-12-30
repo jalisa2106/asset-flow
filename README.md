@@ -108,7 +108,7 @@ _Developed for Hackathon_
 
 **Contributors:** Swayam Patel (15) · Jalisa Malik (13) · Trupal (4)
 
-**Languages:** TypeScript 92.8% · PLpgSQL 6.1% · CSS 1.0% · JavaScript 0.1%
+**Languages:** TypeScript 94.9% · PLpgSQL 3.9% · CSS 1.1% · JavaScript 0.1%
 
 ### Latest commits
 
@@ -125,5 +125,5 @@ _Developed for Hackathon_
 | [`58b336d`](https://github.com/jalisa2106/asset-flow/commit/58b336d806cb152790e3b6728ad1d8f87dcf0c83) | feat: implemented auth logicogics, made the integration skills file | Swayam Patel | 2026-07-12 |
 | [`26327d1`](https://github.com/jalisa2106/asset-flow/commit/26327d18bd16798d37dadeb3328e083f2d2081e7) | fix: fixed readability of booked slots overlay in case of conflicts | Swayam Patel | 2026-07-12 |
 
-<sub>Tracker last ran: 27 Dec 2026, 04:33 PM IST</sub>
+<sub>Tracker last ran: 30 Dec 2026, 05:29 PM IST</sub>
 <!--TRACKER_END-->
