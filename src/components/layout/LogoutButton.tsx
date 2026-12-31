@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useAuthStore } from '@/store/authStore';
+import { apiFetch } from '@/lib/apiFetch';
 import { LogOut } from 'lucide-react';
 
 export function LogoutButton() {
@@ -9,7 +10,7 @@ export function LogoutButton() {
   const clear = useAuthStore((s) => s.clear);
 
   async function handleLogout() {
-    await fetch('/api/auth/logout', { method: 'POST' }); // clears the httpOnly session cookies
+    await apiFetch('/api/auth/logout', { method: 'POST' });
     clear();                                              // clears the localStorage-cached profile
     router.push('/login');
   }

@@ -1,16 +1,15 @@
 'use client';
 
-import { useAuthStore } from '@/store/authStore';
+import { handleMockApiRequest } from '@/lib/mock/mockApi';
 
-export async function apiFetch(input: RequestInfo, init?: RequestInit) {
-  const res = await fetch(input, init);
-
-  if (res.status === 401) {
-    useAuthStore.getState().clear(); // wipe the stale cached profile immediately
-    if (typeof window !== 'undefined' && !window.location.pathname.startsWith('/login')) {
-      window.location.href = '/login?sessionExpired=1';
-    }
+/**
+ * Frontend-only demo adapter: intercepts all `/api/...` calls and resolves them
+ * against the in-memory / localStorage-backed mock database with realistic async delays.
+ */
+export async function apiFetch(input: RequestInfo, init?: RequestInit): Promise<Response> {
+  const url = typeof input === 'string' ? input : input.url;
+  if (url.startsWith('/api/') || url.includes('/api/')) {
+    return handleMockApiRequest(input, init);
   }
-
-  return res;
+  return fetch(input, init);
 }

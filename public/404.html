@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AssetFlow — Interactive Demo</title>
+    <script>
+      // GitHub Pages SPA fallback: redirect unknown routes back under /asset-flow/
+      (function () {
+        var repoBase = '/asset-flow';
+        var path = window.location.pathname;
+        var search = window.location.search;
+        var hash = window.location.hash;
+        if (path.indexOf(repoBase) === 0) {
+          var sub = path.slice(repoBase.length);
+          if (sub && sub !== '/') {
+            // Preserve the intended route in sessionStorage so the app can recover if needed
+            try {
+              sessionStorage.setItem('assetflow-redirect', sub + search + hash);
+            } catch (e) {}
+          }
+        }
+        window.location.replace(repoBase + '/login/' + hash);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

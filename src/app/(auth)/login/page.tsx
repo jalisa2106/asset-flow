@@ -5,10 +5,12 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useSearchParams, useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Eye, EyeOff, Lock, Mail, User, ShieldAlert } from "lucide-react";
+import { Eye, EyeOff, Lock, Mail, User, ShieldAlert, Sparkles, Shield, Briefcase, Users, UserCheck } from "lucide-react";
 import Link from "next/link";
 
 import { useAuthStore } from "@/store/authStore";
+import { apiFetch } from "@/lib/apiFetch";
+import { DEMO_USERS } from "@/lib/mock/seedData";
 import { Button } from "@/components/ui/button";
 import {
   loginSchema,
@@ -65,7 +67,7 @@ function LoginForm() {
   const onLogin = async (data: LoginInput) => {
     setIsLoading(true);
     try {
-      const res = await fetch("/api/auth/login", {
+      const res = await apiFetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
@@ -77,24 +79,64 @@ function LoginForm() {
       }
 
       setProfile(json.profile);
-      toast.success("Successfully logged in!");
+      toast.success(`Signed in as ${json.profile.full_name} (${json.profile.role})`);
       router.push("/dashboard");
-    } catch (err: any) {
-      toast.error(err.message);
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : "Failed to log in");
     } finally {
       setIsLoading(false);
     }
   };
 
-  const onSignup = async (_data: SignupInput) => {
+  const onQuickLogin = async (user: (typeof DEMO_USERS)[number]) => {
     setIsLoading(true);
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    setIsLoading(false);
-    toast.success("Account created successfully as Employee!", {
-      description: "Ask your administrator to assign role promotion if needed.",
-    });
-    resetSignupForm();
-    setActiveTab("login");
+    try {
+      const res = await apiFetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: user.email, password: "demo-password" }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || "Demo login failed");
+      setProfile(json.profile);
+      toast.success(`Demo session started as ${user.role}`, {
+        description: `${user.full_name} — running on synthetic browser data.`,
+      });
+      router.push("/dashboard");
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : "Demo login failed");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const onSignup = async (data: SignupInput) => {
+    setIsLoading(true);
+    try {
+      const res = await apiFetch("/api/auth/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || "Failed to create demo account");
+      toast.success("Account created successfully as Employee!", {
+        description: "Ask your administrator to assign role promotion if needed.",
+      });
+      resetSignupForm();
+      setActiveTab("login");
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : "Failed to create demo account");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const roleIconMap = {
+    Admin: Shield,
+    "Asset Manager": Briefcase,
+    "Department Head": Users,
+    Employee: UserCheck,
   };
 
   return (
@@ -118,7 +160,61 @@ function LoginForm() {
           </p>
         </div>
 
+        {/* Subtle demo mode banner */}
+        <div className="rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 text-xs text-foreground flex items-start gap-2.5">
+          <Sparkles className="h-4 w-4 shrink-0 text-primary mt-0.5" />
+          <p className="leading-relaxed">
+            <span className="font-semibold text-primary">Interactive Demo:</span>{" "}
+            Running entirely in your browser on synthetic mock data persisted to{" "}
+            <code className="rounded bg-muted px-1 py-0.5 text-[11px]">localStorage</code>.
+            No backend or real credentials required.
+          </p>
+        </div>
+
         <div className="rounded-2xl border border-border bg-card p-8 shadow-xl backdrop-blur-xl transition-all duration-300">
+          {/* Quick Demo Role Login */}
+          <div className="mb-6 space-y-2.5">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                One-Click Demo Access
+              </span>
+              <span className="text-[10px] font-semibold text-primary bg-primary/10 px-2 py-0.5 rounded-full">
+                4 Roles
+              </span>
+            </div>
+            <div className="grid grid-cols-1 gap-2">
+              {DEMO_USERS.map((user) => {
+                const Icon = roleIconMap[user.role];
+                return (
+                  <button
+                    key={user.id}
+                    type="button"
+                    disabled={isLoading}
+                    onClick={() => onQuickLogin(user)}
+                    className="group flex items-center gap-3 rounded-xl border border-border bg-background/70 px-3.5 py-2.5 text-left transition-all hover:border-primary/50 hover:bg-primary/5 disabled:opacity-50"
+                  >
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                      <Icon className="h-4 w-4" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-bold text-foreground truncate">{user.role}</span>
+                        <span className="text-[10px] text-muted-foreground truncate">{user.full_name}</span>
+                      </div>
+                      <p className="text-[11px] text-muted-foreground truncate">{user.description}</p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="relative flex py-1 mb-5 items-center">
+            <div className="flex-grow border-t border-border"></div>
+            <span className="flex-shrink mx-3 text-muted-foreground text-[10px] font-semibold uppercase tracking-wider">Or use email</span>
+            <div className="flex-grow border-t border-border"></div>
+          </div>
+
           {/* Tab headers */}
           <div className="grid grid-cols-2 gap-1 rounded-lg bg-muted p-1 mb-6">
             <button

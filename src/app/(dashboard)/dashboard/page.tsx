@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { apiFetch } from "@/lib/apiFetch";
 import { KpiCard } from "@/components/dashboard/KpiCard";
 import { Button } from "@/components/ui/button";
 import { Plus, CalendarDays, AlertTriangle, Box, CheckCircle2, RotateCcw, AlertCircle, Clock } from "lucide-react";
@@ -32,7 +33,7 @@ export default function DashboardPage() {
   useEffect(() => {
     async function fetchSummary() {
       try {
-        const res = await fetch("/api/dashboard/summary");
+        const res = await apiFetch("/api/dashboard/summary");
         if (res.ok) {
           const json = await res.json();
           setData(json);
