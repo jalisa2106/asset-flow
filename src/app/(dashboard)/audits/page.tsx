@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Plus, CalendarDays, MapPin, Loader2, ArrowRight, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { RoleGate } from "@/components/layout/RoleGate";
 import { apiFetch } from "@/lib/apiFetch";
 
 interface AuditCycle {
@@ -53,12 +54,14 @@ export default function AuditsListPage() {
           <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-foreground font-serif">Asset Audits</h1>
           <p className="text-muted-foreground mt-1 text-xs md:text-sm">Verify and reconcile physical inventory matching database states.</p>
         </div>
-        <Link href="/audits/new">
-          <Button className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold flex items-center gap-1.5 py-5 px-6 shadow-md">
-            <Plus className="h-4 w-4" />
-            <span>New Audit Cycle</span>
-          </Button>
-        </Link>
+        <RoleGate allow={["Admin", "Asset Manager"]}>
+          <Link href="/audits/new">
+            <Button className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold flex items-center gap-1.5 py-5 px-6 shadow-md">
+              <Plus className="h-4 w-4" />
+              <span>New Audit Cycle</span>
+            </Button>
+          </Link>
+        </RoleGate>
       </div>
 
       {error ? (

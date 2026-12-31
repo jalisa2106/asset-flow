@@ -1,4 +1,5 @@
 import { useAuthStore } from '@/store/authStore';
+import { can } from '@/lib/permissions';
 import {
   DEMO_USERS,
   type DemoAsset,
@@ -90,6 +91,7 @@ export async function handleMockApiRequest(
   const method = (init?.method || 'GET').toUpperCase();
   const body = parseBody(init);
   const db = loadDemoDb();
+  const currentProfile = useAuthStore.getState().profile;
 
   // --- AUTH ---
   if (pathname === '/api/auth/login' && method === 'POST') {
@@ -228,6 +230,9 @@ export async function handleMockApiRequest(
       return jsonResponse({ data });
     }
     if (method === 'POST') {
+      if (!can.manageOrgMasterData(currentProfile)) {
+        return jsonResponse({ error: 'Only Admins can manage departments.' }, 403);
+      }
       const newDept = {
         id: generateId(),
         name: String(body.name || '').trim(),
@@ -271,6 +276,9 @@ export async function handleMockApiRequest(
       return jsonResponse({ data: db.categories });
     }
     if (method === 'POST') {
+      if (!can.manageOrgMasterData(currentProfile)) {
+        return jsonResponse({ error: 'Only Admins can manage asset categories.' }, 403);
+      }
       const code = String(body.code || '').trim().toUpperCase();
       if (db.categories.some((c) => c.code.toUpperCase() === code)) {
         return jsonResponse({ error: 'Category code already exists.' }, 409);
@@ -301,6 +309,9 @@ export async function handleMockApiRequest(
 
   const empMatch = pathname.match(/^\/api\/employees\/([^/]+)(\/promote)?$/);
   if (empMatch && (method === 'PATCH' || method === 'POST')) {
+    if (!can.promoteEmployee(currentProfile)) {
+      return jsonResponse({ error: 'Only Admins can update employee roles.' }, 403);
+    }
     const id = empMatch[1];
     const emp = db.employees.find((e) => e.id === id);
     if (!emp) return jsonResponse({ error: 'Employee not found.' }, 404);
@@ -356,6 +367,9 @@ export async function handleMockApiRequest(
       return jsonResponse({ data: items.map((a) => enrichAsset(db, a)) });
     }
     if (method === 'POST') {
+      if (!can.registerOrEditAsset(currentProfile)) {
+        return jsonResponse({ error: 'Only Admins and Asset Managers can register assets.' }, 403);
+      }
       const categoryId = String(body.categoryId || db.categories[0]?.id || '');
       const newAsset: DemoAsset = {
         id: generateId(),
@@ -399,6 +413,9 @@ export async function handleMockApiRequest(
 
   const assetStatusMatch = pathname.match(/^\/api\/assets\/([^/]+)\/status$/);
   if (assetStatusMatch && (method === 'PATCH' || method === 'POST')) {
+    if (!can.changeAssetStatus(currentProfile)) {
+      return jsonResponse({ error: 'Only Admins and Asset Managers can change asset status.' }, 403);
+    }
     const assetId = assetStatusMatch[1];
     const asset = db.assets.find((a) => a.id === assetId);
     if (!asset) return jsonResponse({ error: 'Asset not found.' }, 404);
@@ -484,6 +501,9 @@ export async function handleMockApiRequest(
 
   const transferActionMatch = pathname.match(/^\/api\/allocations\/transfers\/([^/]+)\/(approve|reject)$/);
   if (transferActionMatch && (method === 'PATCH' || method === 'POST')) {
+    if (!can.approveTransfer(currentProfile)) {
+      return jsonResponse({ error: 'You do not have permission to approve or reject transfers.' }, 403);
+    }
     const id = transferActionMatch[1];
     const action = transferActionMatch[2];
     const tr = db.transfer_requests.find((t) => t.id === id);
@@ -551,6 +571,9 @@ export async function handleMockApiRequest(
       return jsonResponse({ data });
     }
     if (method === 'POST') {
+      if (!can.allocateAsset(currentProfile)) {
+        return jsonResponse({ error: 'Only Admins and Asset Managers can allocate assets.' }, 403);
+      }
       const assetId = String(body.assetId || '');
       const asset = db.assets.find((a) => a.id === assetId);
       if (!asset) return jsonResponse({ error: 'Asset not found.' }, 404);
@@ -689,6 +712,9 @@ export async function handleMockApiRequest(
     const asset = db.assets.find((a) => a.id === req.asset_id);
 
     if (action === 'approve') {
+      if (!can.approveMaintenance(currentProfile)) {
+        return jsonResponse({ error: 'Only Admins and Asset Managers can approve maintenance requests.' }, 403);
+      }
       const decision = body.decision === 'Rejected' ? 'Rejected' : 'Approved';
       req.status = decision;
       if (decision === 'Approved' && asset) {
@@ -848,6 +874,9 @@ export async function handleMockApiRequest(
       return jsonResponse({ data });
     }
     if (method === 'POST') {
+      if (!can.manageAuditCycles(currentProfile)) {
+        return jsonResponse({ error: 'Only Admins and Asset Managers can create audit cycles.' }, 403);
+      }
       const departmentId = body.departmentId ? String(body.departmentId) : null;
       const newCycle = {
         id: generateId(),

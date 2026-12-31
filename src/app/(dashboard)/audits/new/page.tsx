@@ -19,7 +19,9 @@ interface Department {
 
 interface Employee {
   id: string;
-  fullName: string;
+  full_name?: string;
+  fullName?: string;
+  role?: string;
 }
 
 export default function NewAuditCyclePage() {
@@ -218,7 +220,12 @@ export default function NewAuditCyclePage() {
                     readOnly
                     className="h-4.5 w-4.5 accent-primary rounded border-input"
                   />
-                  <span>{emp.fullName}</span>
+                  <span className="flex-1">{emp.full_name || emp.fullName || "Unnamed Employee"}</span>
+                  {emp.role && (
+                    <span className="text-[11px] font-medium text-muted-foreground bg-muted px-2 py-0.5 rounded-full">
+                      {emp.role}
+                    </span>
+                  )}
                 </div>
               ))}
             </div>

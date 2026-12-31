@@ -6,6 +6,7 @@ import { Search, Plus, Filter, ChevronDown, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AssetTable, Asset } from "@/components/assets/AssetTable";
 import { BadgeStatus } from "@/components/assets/AssetStatusBadge";
+import { RoleGate } from "@/components/layout/RoleGate";
 import { apiFetch } from "@/lib/apiFetch";
 
 interface ApiResponseAsset {
@@ -115,12 +116,14 @@ export default function AssetsPage() {
             <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-foreground font-serif">Asset Directory</h1>
             <p className="text-muted-foreground mt-1 text-xs md:text-sm">Manage and track all organizational assets.</p>
           </div>
-          <Link href="/assets/new" className="w-full sm:w-auto">
-            <Button className="w-full sm:w-auto gap-2 bg-primary hover:bg-primary/90 text-primary-foreground shadow-md rounded-lg py-5 px-6 font-semibold">
-              <Plus className="h-4 w-4 shrink-0" />
-              Register Asset
-            </Button>
-          </Link>
+          <RoleGate allow={["Admin", "Asset Manager"]}>
+            <Link href="/assets/new" className="w-full sm:w-auto">
+              <Button className="w-full sm:w-auto gap-2 bg-primary hover:bg-primary/90 text-primary-foreground shadow-md rounded-lg py-5 px-6 font-semibold">
+                <Plus className="h-4 w-4 shrink-0" />
+                Register Asset
+              </Button>
+            </Link>
+          </RoleGate>
         </div>
       </div>
 
